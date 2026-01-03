@@ -71,17 +71,109 @@ getData(1, () => {
 // setTimeout(print, 1000);
 // setTimeout(print, 3000);
 
-const getPromise = () => {
+// const getPromise = () => {
+//     return new Promise((resolve, reject) => {
+//         console.log("Ihave a promise.");
+//         // resolve("Success");
+//         reject("Failure");
+//     });
+// };
+// let promise = getPromise()
+// // If promise fulfilled
+// promise.then((res) => {
+//     console.log("Promise fulfilled ", res);
+// });
+// // If promise rejected
+// promise.catch((err) => {
+//     console.log("Promise rejected ", err);
+// });
+
+
+
+// Starting point to understanding of promise chaining
+// Working of promises
+/*function asyncFunc() {
     return new Promise((resolve, reject) => {
-        console.log("Ihave a promise.");
-        resolve("Success"); 
+        setTimeout(() => {
+            console.log("data");
+            resolve("Success");
+        }, 3000);
     });
-};
-// If promise fulfilled
-getPromise.then(() => {
-    console.log("Promise fulfilled");
-});
-// If promise rejected
-getPromise.catch(() => {
-    console.log("Promise rejected");
-});
+}
+console.log("Fetching data....");
+let p1 = asyncFunc();
+p1.then((res) => {
+    console.log(res);
+});*/ // Working of promises end
+
+// Fetching data one after another
+/*function asyncFunc1() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("data1");
+            resolve("Success");
+        }, 3000);
+    });
+}
+function asyncFunc2() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("data2");
+            resolve("Success");
+        }, 3000);
+    });
+}
+// console.log("Fetching data1...");
+// let p1 = asyncFunc1(); // Both data1 and data2 fetching at the same time
+// p1.then((res) => {
+//     console.log(res);
+// });
+// console.log("Fetching data2....");
+// let p2 = asyncFunc2();
+// p2.then((res) => {
+//     console.log(res);
+// });
+console.log("Fetching data1....");
+// let p1 = asyncFunc1();
+// p1.then((res) => { // If data1 fetched then start for fetching data2
+//     console.log("Fetching data2....");
+//     let p2 = asyncFunc2();
+//     p2.then((res) => { // If data2 fetched then ececute next line
+//         console.log(res);
+//     });
+// });
+asyncFunc1().then((res) => {
+    console.log("fetching data2....");
+    asyncFunc2().then((res) => {
+        console.log(res);
+    });
+});*/ // Completion of fetching data1 after another
+
+// Now Promises chaining at the place of callback hell
+function getData(dataId) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("data", dataId);
+            resolve("Success");
+        }, 2000);
+    });
+}
+console.log("Fetching data1...");
+// getData(1).then((res) => {
+//     console.log("Fetching data2...");
+//     getData(2).then((res) => {
+//         console.log(res);
+//     });
+// });
+getData(1)
+    .then((res) => {
+        console.log("Fetching data2...");
+        return getData(2);
+    })
+    .then((res) => {
+        console.log("Fetching data3...");
+        return getData(3);
+    })
+    .then((res) => {
+        console.log(res);
+    });
