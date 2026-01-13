@@ -90,6 +90,8 @@ getData(1, () => {
 
 
 
+
+
 // Starting point to understanding of promise chaining
 // Working of promises
 /*function asyncFunc() {
@@ -150,7 +152,7 @@ asyncFunc1().then((res) => {
 });*/ // Completion of fetching data1 after another
 
 // Now Promises chaining at the place of callback hell
-function getData(dataId) {
+/*function getData(dataId) {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             console.log("data", dataId);
@@ -165,7 +167,7 @@ console.log("Fetching data1...");
 //         console.log(res);
 //     });
 // });
-getData(1)
+getData(1) // Actual promise chaining
     .then((res) => {
         console.log("Fetching data2...");
         return getData(2);
@@ -176,4 +178,63 @@ getData(1)
     })
     .then((res) => {
         console.log(res);
+    });*/
+
+
+
+
+
+
+// Starting of understanding of Async-Await concept
+// Working of async function
+/*async function hello() {
+    console.log("Hello");
+}
+hello();
+const hi = async () => {
+    console.log("Hii");
+};
+hi();*/
+
+// Working of Await function
+/*function api() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("Weather data");
+            resolve("Data fetched");
+        }, 5000);
     });
+}
+async function getWeatherData() {
+    await api();
+    await api();
+}*/
+
+// Replaces of callback and promises chaining
+function getData(dataId) {
+    return new Promise((resolve, reject) =>{
+        setTimeout(() => {
+            console.log("data", dataId);
+            resolve("Success");
+        }, 2000);
+    });
+}
+// async function getAllData() {
+//     console.log("Fetching data1...");
+//     await getData(1);
+//     console.log("Fetching data2...");
+//     await getData(2);
+//     console.log("Fetching data3...");
+//     let res = await getData(3);
+//     console.log(res);
+// }
+// getAllData();
+(async () => {
+    console.log("Fetching data1...");
+    await getData(1);
+    console.log("Fetching data1...");
+    await getData(2);
+    console.log("Fetching data1...");
+    let res = await getData(3);
+    console.log(res);
+}) ();
