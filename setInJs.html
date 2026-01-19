@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set In JS</title>
+</head>
+<body>
+    <h1> Set in JavaScript </h1>
+    <script>
+        const s = new Set([1,2,3,2,4,3]);
+        s.add(6);
+        s.forEach((val) => {
+            console.log(val);
+        });
+
+        s.delete(2);
+        console.log("After deletion set is-");
+        for(let val of s) {
+            console.log(val);
+        }
+
+        console.log("Value using s.values() function -")
+        const it = s.values();
+        console.log(it.next().value);
+        console.log(it.next());
+
+        console.log("Value using s.entries() function -");
+        const itr = s.entries();
+        console.log(itr.next());
+        console.log(itr.next().value);
+        console.log(itr.next().value);
+    </script>
+</body>
+</html>
